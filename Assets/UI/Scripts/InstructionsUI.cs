@@ -2,15 +2,24 @@ using UnityEngine;
 
 public class InstructionsUI : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public playerMove pMove;
+    public PlayerAttack pAttack;
+
+    
+
     void Start()
     {
         gameObject.SetActive(true);
+        pMove.enabled = false;
+        pAttack.enabled = false;
     }
 
+    
 
     public void onOKClick()
     {
+        pMove.enabled=true;
+        pAttack.enabled=true;
         gameObject.SetActive(false);
     }
 }

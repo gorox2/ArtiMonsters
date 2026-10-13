@@ -96,7 +96,13 @@ public class smallImp : MonoBehaviour
 
     private void Update()
     {
-        if (state == State.Death) return;
+        if (state == State.Death)
+        {
+            canAttack = false;
+            isInCooldown = false;
+            canMove = false;
+            return;
+        }
 
        
         if (state == State.Attacking || state == State.Hurt)
@@ -145,7 +151,7 @@ public class smallImp : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (state == State.Death || !canMove)
+        if (state == State.Death || !canMove )
         {
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
             return;
@@ -201,7 +207,7 @@ public class smallImp : MonoBehaviour
 
     private void Attack()
     {
-        if (state == State.Death) return;
+        if (state == State.Death || state == State.Hurt) return;
 
         // Lock 
         state = State.Attacking;
@@ -256,6 +262,7 @@ public class smallImp : MonoBehaviour
 
             canAttack = true;
 
+            
             state = State.Patrol;
         }
     }
@@ -271,6 +278,7 @@ public class smallImp : MonoBehaviour
 
         
         rb.linearVelocity = Vector2.zero;
+        animator.SetTrigger(DEAD);
 
         
         rb.simulated = false; 
@@ -278,7 +286,6 @@ public class smallImp : MonoBehaviour
         animator.ResetTrigger(ATTACK);
         animator.ResetTrigger(HIT);
         animator.SetBool(WALK, false);
-        animator.SetTrigger(DEAD);
 
         SoundFXManager.Instance.PlaySoundFXClip(deathSound, gameObject.transform, deathSoundVolume);
         
@@ -287,7 +294,9 @@ public class smallImp : MonoBehaviour
 
     public void AttackEnd()
     {
-        if (state == State.Death) return;
+        if (state == State.Death || state == State.Hurt) return;
+
+        
 
         canMove = true;
         canAttack = true;

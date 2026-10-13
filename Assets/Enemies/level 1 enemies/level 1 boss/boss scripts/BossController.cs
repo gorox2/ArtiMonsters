@@ -227,6 +227,8 @@ public class BossController : MonoBehaviour
         if (aiRoutine != null) StopCoroutine(aiRoutine);
 
         animator.ResetTrigger("hurt");
+        animator.ResetTrigger("Melee");
+        animator.ResetTrigger("Cast");
         animator.SetBool("Moving",false);
 
         state = BossState.Dead;
