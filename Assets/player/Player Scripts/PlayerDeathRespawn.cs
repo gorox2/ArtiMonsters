@@ -7,6 +7,7 @@ public class PlayerDeathRespawn : MonoBehaviour
 
     [Header("Refs")]
     [SerializeField] private HealthScript playerHealth;
+    [SerializeField] private playerMove playermove;
     [SerializeField] private Transform startPoint; 
 
     [Header("disable control briefly")]
@@ -46,6 +47,7 @@ public class PlayerDeathRespawn : MonoBehaviour
         foreach (var m in disableDuringRespawn)
             if (m) m.enabled = false;
 
+        animator.SetBool("inAir", false);
         animator.SetTrigger("die");
         yield return new WaitForSeconds(respawnDelay);
 
@@ -62,6 +64,7 @@ public class PlayerDeathRespawn : MonoBehaviour
         // unfreeze input
         foreach (var m in disableDuringRespawn)
             if (m) m.enabled = true;
+        playermove.onSpawn();
     }
 }
 

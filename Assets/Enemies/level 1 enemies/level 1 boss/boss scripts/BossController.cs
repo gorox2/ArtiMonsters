@@ -210,10 +210,10 @@ public class BossController : MonoBehaviour
             state = BossState.Idle;
             aiRoutine = StartCoroutine(AILoop());
         }
-        else if (state == BossState.Dead)
+        /*else if (state == BossState.Dead)
         {
            OnDeath();
-        }
+        }*/
     }
 
     bool IsInState(string stateName)
@@ -223,16 +223,18 @@ public class BossController : MonoBehaviour
 
     void OnDeath()
     {
-        OnDied?.Invoke();
+        Debug.Log("onDeath for boss called");
         if (aiRoutine != null) StopCoroutine(aiRoutine);
 
-        animator.ResetTrigger("hurt");
+        animator.ResetTrigger("Hurt");
         animator.ResetTrigger("Melee");
         animator.ResetTrigger("Cast");
         animator.SetBool("Moving",false);
 
-        state = BossState.Dead;
         animator.SetTrigger("Die");
+        Debug.Log("boss die anim should play now");
+        state = BossState.Dead;
+        OnDied?.Invoke();
         SoundFXManager.Instance.PlaySoundFXClip(deathSound,transform,deathSoundVolume);
 
         

@@ -56,8 +56,14 @@ public class playerMove : MonoBehaviour
     }
     private void Start()
     {
+        onSpawn();
+    }
+
+    public void onSpawn()
+    {
         canDash = true;
         canMove = true;
+        playerAttack.isAttacking = false;
     }
     void Update()
     {
